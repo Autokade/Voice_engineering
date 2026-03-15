@@ -1,0 +1,35 @@
+# requirements.txt — Chelulu Voice Pipeline
+# ─────────────────────────────────────────
+# Core (always needed)
+num2words>=0.5.13          # numbers → spoken words
+pydub>=0.25.1              # audio manipulation
+PyYAML>=6.0                # voice_config.yaml
+
+# Optional — ElevenLabs Premium TTS
+elevenlabs>=1.2.0
+
+# Optional — Coqui Offline TTS
+# TTS>=0.22.0              # pip install TTS  (large download ~2GB)
+
+# Optional — gTTS Fallback (internet required)
+gTTS>=2.5.0
+
+# Optional — Audio Post-processing enhancements
+scipy>=1.12.0              # parametric EQ
+numpy>=1.26.0
+
+# Optional — Playback
+simpleaudio>=1.0.4
+
+# Optional — FFmpeg Python wrapper
+ffmpeg-python>=0.2.0
+
+# ─── Install by use case ──────────────────────────────────────────────────────
+# Minimal demo (gTTS):
+#   pip install num2words pydub gTTS scipy numpy PyYAML
+#
+# Premium (ElevenLabs):
+#   pip install num2words pydub elevenlabs scipy numpy PyYAML
+#
+# Offline (Coqui):
+#   pip install num2words pydub TTS scipy numpy PyYAML

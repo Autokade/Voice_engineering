@@ -1,0 +1,64 @@
+# voice_config.yaml — Chelulu Style Voice Profile
+# Edit this file to tune the voice across the whole pipeline.
+# Load it in Python: import yaml; cfg = yaml.safe_load(open("voice_config.yaml"))
+
+# ─── Engine Selection ─────────────────────────────────────────────────────────
+engine: "gtts"                  # Options: elevenlabs | coqui | gtts
+
+# ─── ElevenLabs ──────────────────────────────────────────────────────────────
+elevenlabs:
+  api_key: ""                   # Set via ELEVENLABS_API_KEY env var
+  voice_id: "EXAVITQu4vr4xnSDxMaL"   # Bella — calm, clear
+  # Alternative voices:
+  #   VR6AewLTigWG4xSOukaG  → Arnold  (deep male)
+  #   pNInz6obpgDQGcFmaJgB  → Adam    (neutral male)
+  model: "eleven_multilingual_v2"
+
+# ─── Prosody (Chelulu Style) ──────────────────────────────────────────────────
+prosody:
+  speed: 0.95          # 0.9–1.0x | Slightly slower = authoritative
+  pitch_shift_st: -2   # Semitones below default | Deeper = trustworthy
+  stability: 0.82      # 0–1 | High = consistent, no random variation
+  similarity_boost: 0.75
+  style: 0.10          # Keep low — no drama, just calm authority
+  use_speaker_boost: true
+
+# ─── Audio Output ─────────────────────────────────────────────────────────────
+audio:
+  sample_rate: 22050   # Hz — compatible with SadTalker, VTube Studio
+  bit_depth: 16        # PCM 16-bit
+  channels: 1          # Mono
+
+# ─── Post-Processing ─────────────────────────────────────────────────────────
+postprocess:
+  enabled: true
+  target_dbfs: -3.0           # Broadcast loudness target
+  noise_gate_threshold: -40.0
+  compression_threshold: -18.0
+  compression_ratio: 3.0
+  low_shelf_gain_db: 2.0      # Warmth below 200 Hz
+  high_shelf_gain_db: 1.5     # Air above 8 kHz
+
+# ─── Background Music (Optional) ─────────────────────────────────────────────
+background_music:
+  enabled: false
+  path: "assets/bg_music.mp3"
+  volume_db: -20.0             # 10% under voice
+  fade_in_ms: 500
+  fade_out_ms: 800
+
+# ─── Intro Sting (Optional) ──────────────────────────────────────────────────
+intro_sting:
+  enabled: false
+  path: "assets/sting.wav"
+  duration_ms: 2000
+
+# ─── Real-Time Queue ─────────────────────────────────────────────────────────
+queue:
+  max_size: 10
+  latency_sla_seconds: 2.0    # Warn if total pipeline > 2s
+
+# ─── Coqui TTS ───────────────────────────────────────────────────────────────
+coqui:
+  model: "tts_models/en/ljspeech/tacotron2-DDC"
+  vocoder: "vocoder_models/en/ljspeech/hifigan_v2"
